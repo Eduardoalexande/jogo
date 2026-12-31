@@ -1,0 +1,48 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Desafio da Virada 2027</title>
+<meta name="claude:search" content="Página de vendas do Desafio da Virada 2027, um jogo online com placar, e PDF, para a noite de Ano Novo. Mostra como se joga, uma pergunta de amostra, o preço e um botão para pedir pelo WhatsApp. Visual azul-noite com dourado.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap');
+:root{--bg:#1b1464;--tx:#fff;--gold:#ffc83d;--card:#fff;--ink:#1b1464;--pink:#ff5c8a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--tx);font:500 18px/1.55 'Bricolage Grotesque',system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:2.5rem 1.25rem 7rem}
+h1{font-size:clamp(3rem,15vw,5rem);line-height:.95;font-weight:800;color:var(--gold);margin:0 0 1rem}
+h2{font-size:1.6rem;line-height:1.15;margin:3rem 0 .8rem}
+.q{background:var(--card);color:var(--ink);border-radius:24px;padding:1.5rem;margin:2rem 0;transform:rotate(-2deg);box-shadow:8px 8px 0 var(--pink)}
+.q p{font-size:1.5rem;font-weight:800;line-height:1.2;min-height:3.6em;margin:0 0 1rem}
+button,a.b{font:800 1.1rem/1.2 inherit;font-family:inherit;border:0;border-radius:99px;padding:1rem 1.4rem;cursor:pointer;display:block;width:100%;text-align:center;text-decoration:none}
+button{background:var(--ink);color:#fff}a.b{background:var(--gold);color:var(--ink)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.price{font-size:3.5rem;font-weight:800;color:var(--gold);margin:.2rem 0}
+details{border-bottom:1px solid #ffffff44;padding:.9rem 0}summary{cursor:pointer;font-weight:800}
+.fix{position:fixed;left:0;right:0;bottom:0;background:var(--bg);padding:.7rem 1.25rem calc(.7rem + env(safe-area-inset-bottom,0px))}.fix a{max-width:31.5rem;margin:auto}
+.lead{font-size:1.3rem}.time{color:var(--gold);font-weight:800;font-size:1.35rem;font-variant-numeric:tabular-nums;border:2px solid var(--pink);border-radius:14px;padding:.8rem;text-align:center}
+.sc{background:#ffffff14;border:2px solid var(--gold);border-radius:14px;padding:.5rem 1.2rem}.sc div{display:flex;justify-content:space-between;padding:.5rem 0}.sc b{color:var(--gold)}li{margin:.5rem 0}
+</style></head><body><main>
+<h1>Desafio da Virada 2027</h1>
+<p class="lead">Quem vai dormir antes da meia-noite? Descubra jogando com a família e os amigos, direto no celular.</p>
+<p id="t" class="time"></p>
+<a class="b w">Quero jogar por R$ 9,90</a>
+<div class="q"><p id="q" aria-live="polite">Quem é mais provável que vá dormir antes da meia-noite?</p><button id="n">Ver outra pergunta</button></div>
+<h2>Agora é um jogo online, com placar</h2>
+<p>Coloque o nome de todo mundo e o jogo cuida dos pontos. No fim, ele mostra quem venceu a virada.</p>
+<div class="sc" aria-label="Exemplo de placar"><p>Exemplo de placar</p><div><span>👑 Ana</span><b>9 pts</b></div><div><span>Bruno</span><b>7 pts</b></div><div><span>Carla</span><b>6 pts</b></div></div>
+<h2>O que você leva</h2>
+<ul><li>Acesso ao jogo online para 3 a 12 jogadores</li><li>40 perguntas de “quem é mais provável”</li><li>20 desafios para tirar a vergonha de todo mundo</li><li>Rodada de balanço de 2026 e desejos para 2027</li><li>O PDF para baixar, se preferir jogar assim</li></ul>
+<h2>Começa em três passos</h2>
+<ol><li>Faça o pagamento.</li><li>Abra o seu acesso depois da confirmação do pagamento.</li><li>Toque em “Jogar agora” ou em “Baixar só o PDF”.</li></ol>
+<div class="price">R$ 9,90</div><p>Pagamento único. Um jogo para a mesa inteira.</p>
+<a class="b w">Comprar agora</a>
+<h2>Dúvidas</h2>
+<details><summary>Preciso instalar um aplicativo?</summary><p>Não. O jogo abre no navegador do celular.</p></details>
+<details><summary>Cada pessoa precisa de um celular?</summary><p>Não. Basta um para o grupo todo.</p></details>
+<details><summary>Posso só baixar o PDF?</summary><p>Pode. A opção aparece logo na primeira tela do jogo.</p></details>
+<details><summary>Crianças podem jogar?</summary><p>Sim. Os desafios são leves e dá para passar a vez.</p></details>
+</main><div class="fix"><a class="b w">Comprar por R$ 9,90</a></div>
+<script>
+var CHECKOUT="https://pay.herospark.com/jogo-da-virada-562459"; // link de pagamento da plataforma
+document.querySelectorAll('.w').forEach(function(a){if(CHECKOUT){a.href=CHECKOUT;a.target="_blank";a.rel="noopener"}});
+var L=["vá dormir antes da meia-noite?","repita o prato mais vezes?","comece a dieta e desista no dia 2?","chore no abraço da meia-noite?","mande áudio de cinco minutos?"],i=0;
+document.getElementById('n').onclick=function(){i=(i+1)%L.length;document.getElementById('q').textContent="Quem é mais provável que "+L[i]};
+
+function T(){var s=Math.ceil((new Date(2027,0,1)-new Date())/1000),e=document.getElementById('t');if(s<=0){e.textContent='Feliz 2027! Ainda dá para reunir a turma e jogar.';return}var d=Math.floor(s/86400),p=function(n){return String(n).padStart(2,'0')};e.textContent='Faltam '+(d?d+'d ':'')+p(Math.floor(s/3600)%24)+'h '+p(Math.floor(s/60)%60)+'min '+p(s%60)+'s para a virada'}T();setInterval(T,1000);
+</script></body></html>
